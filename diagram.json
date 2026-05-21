@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "author": "Codex",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -444.32, "left": 561.6, "attrs": {} },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 62.4, "left": 129.6, "attrs": {} },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -265.19,
+      "left": 29.23,
+      "attrs": { "size": "17", "arrow": "orange", "display": "steps" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -214.4,
+      "left": 783.2,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -406.8,
+      "left": 253.4,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -406.8,
+      "left": 330.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledBlue",
+      "top": -406.8,
+      "left": 416.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": -120.85,
+      "left": 259.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": -82.45,
+      "left": 336,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rBlue",
+      "top": -54,
+      "left": 416,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 19.4, "left": 873.6, "attrs": {} },
+    { "type": "wokwi-ir-receiver", "id": "ir1", "top": -433.35, "left": 785.42, "attrs": {} }
+  ],
+  "connections": [
+    [ "lcd1:SDA", "esp:D21", "green", [] ],
+    [ "lcd1:SCL", "esp:D22", "green", [] ],
+    [ "lcd1:VCC", "esp:VIN", "red", [] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [] ],
+    [ "drv1:STEP", "esp:D19", "green", [] ],
+    [ "drv1:DIR", "esp:D5", "green", [] ],
+    [ "drv1:VDD", "esp:VIN", "red", [] ],
+    [ "drv1:VMOT", "esp:VIN", "red", [] ],
+    [ "drv1:GND", "esp:GND.1", "black", [] ],
+    [ "drv1:SLEEP", "drv1:RESET", "orange", [] ],
+    [ "drv1:1A", "stepper1:B+", "blue", [] ],
+    [ "drv1:1B", "stepper1:B-", "blue", [] ],
+    [ "drv1:2A", "stepper1:A+", "green", [] ],
+    [ "drv1:2B", "stepper1:A-", "green", [] ],
+    [ "esp:D25", "ledGreen:A", "green", [] ],
+    [ "ledGreen:C", "rGreen:1", "green", [] ],
+    [ "rGreen:2", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "ledRed:A", "red", [] ],
+    [ "ledRed:C", "rRed:1", "red", [] ],
+    [ "rRed:2", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "ledBlue:A", "blue", [] ],
+    [ "ledBlue:C", "rBlue:1", "blue", [] ],
+    [ "rBlue:2", "esp:GND.1", "black", [] ],
+    [ "relay1:IN", "esp:D23", "green", [] ],
+    [ "relay1:VCC", "esp:VIN", "red", [] ],
+    [ "relay1:GND", "esp:GND.1", "black", [] ],
+    [ "ir1:DAT", "esp:D18", "green", [] ],
+    [ "ir1:VCC", "esp:3V3", "red", [] ],
+    [ "ir1:GND", "esp:GND.1", "black", [] ],
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ]
+  ],
+  "serialMonitor": { "convertEol": false, "display": "terminal", "newline": "lf" },
+  "dependencies": {}
+}
